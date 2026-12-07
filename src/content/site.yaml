@@ -13,6 +13,20 @@ address:
   country: GB
 # Service area, used in structured data. Add the towns/counties Longhouse actually covers.
 areaServed: [Peak District, High Peak, Derbyshire]
+# Specialisms, used in structured data (helps search engines and AI answers match the business to queries).
+knowsAbout:
+  - Listed building renovation
+  - Period property restoration
+  - Sympathetic extensions to old buildings
+  - Barn and longhouse extensions
+  - Stone masonry
+  - Heritage roofing
+  - Timber framing
+  - Master joinery
+  - Sustainable and environmental building materials
+# Official profiles elsewhere (Google Business Profile, Houzz, Instagram, Facebook, Checkatrade…).
+# Each one strengthens the business's identity for Google and AI answer engines.
+sameAs: []
 nav:
   - { label: Services, href: "/#services" }
   - { label: Projects, href: "/projects" }

@@ -1,0 +1,38 @@
+---
+/** Questions and answers. Answers are Markdown. Also outputs FAQPage structured data. */
+import { marked } from "marked";
+const { id, background = "paper", eyebrow, heading, body, items, isPageTitle } = Astro.props;
+const H = isPageTitle ? "h1" : "h2";
+const answers = await Promise.all(items.map((i: { answer: string }) => marked.parse(i.answer)));
+const strip = (html: string) => html.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: items.map((i: { question: string }, n: number) => ({
+    "@type": "Question",
+    name: i.question,
+    acceptedAnswer: { "@type": "Answer", text: strip(answers[n]) },
+  })),
+};
+---
+<section id={id} class:list={[`tone-${background}`, "section scroll-mt-24"]}>
+  <div class="container-page grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
+    <div>
+      {eyebrow && <p class="eyebrow mb-5">{eyebrow}</p>}
+      <H class="text-4xl lg:text-5xl">{heading}</H>
+      {body && <p class="mt-6 max-w-md text-muted">{body}</p>}
+    </div>
+    <div class="border-t border-stone-400/50">
+      {items.map((i: { question: string }, n: number) => (
+        <details class="group border-b border-stone-400/50 py-5" open={n === 0}>
+          <summary class="flex cursor-pointer list-none items-start justify-between gap-6">
+            <h3 class="text-xl lg:text-2xl">{i.question}</h3>
+            <span aria-hidden="true" class="text-2xl font-light leading-none text-muted transition-transform group-open:rotate-45">+</span>
+          </summary>
+          <div class="prose mt-4 max-w-none prose-p:text-muted prose-a:text-olive-dark" set:html={answers[n]} />
+        </details>
+      ))}
+    </div>
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+</section>

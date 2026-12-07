@@ -1,11 +1,12 @@
 ---
-const { background = "paper", eyebrow, heading, body } = Astro.props;
+const { background = "paper", eyebrow, h1, heading, body } = Astro.props;
+const Big = h1 ? "p" : "h1";
 ---
 <section class:list={[`tone-${background}`, "pt-20 pb-4 lg:pt-28"]}>
   <div class="container-page">
     <div class="max-w-4xl">
-      {eyebrow && <p class="eyebrow mb-5">{eyebrow}</p>}
-      <h1 class="text-5xl lg:text-7xl">{heading}</h1>
+      {h1 ? <h1 class="eyebrow mb-5 !font-sans !leading-normal">{h1}</h1> : eyebrow && <p class="eyebrow mb-5">{eyebrow}</p>}
+      <Big class="font-serif text-balance leading-[1.12] text-5xl lg:text-7xl">{heading}</Big>
       {body && <p class="mt-6 max-w-2xl text-lg text-muted">{body}</p>}
     </div>
   </div>

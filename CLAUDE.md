@@ -37,10 +37,12 @@ layout changes can be made by describing them in plain English. Read this file b
 | `logos` | Row of accreditation/partner logos |
 | `prose` | Markdown text with optional image alongside (`imageSide: left/right`) |
 | `contact` | Contact details + enquiry form (emails via `/api/contact`) |
+| `faq` | Questions and Markdown answers (accordion); also outputs FAQPage structured data |
 | `cta` | Call-to-action band |
 
 Every block also accepts `id` (anchor, e.g. `services` for `/#services`) and
-`background: paper | stone | moss`. **The build fails on an unknown block or a missing field.**
+`background: paper | stone | moss`. The opening `hero`, `pageHeader` and `contact` blocks also accept `h1`:
+a search-friendly main heading shown in the small eyebrow style, while `heading` stays the big display line. **The build fails on an unknown block or a missing field.**
 
 ### Projects
 Each project shows as a card. It gets its own page at `/projects/<slug>` only when `page: true`

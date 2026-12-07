@@ -6,7 +6,10 @@
  */
 import Button from "../Button.astro";
 import Img from "../Img.astro";
-const { eyebrow, heading, body, cta, secondaryCta, image, layout = "split" } = Astro.props;
+const { eyebrow, h1, heading, body, cta, secondaryCta, image, layout = "split", isPageTitle } = Astro.props;
+// With `h1` set, the small line becomes the H1 and the big headline is display text.
+const useH1 = isPageTitle && !!h1;
+const Big = useH1 || !isPageTitle ? "p" : "h1";
 ---
 {layout === "overlay" ? (
   <section class="relative overflow-hidden bg-moss-950 text-paper">
@@ -17,8 +20,8 @@ const { eyebrow, heading, body, cta, secondaryCta, image, layout = "split" } = A
     </div>
     <div class="container-page relative flex min-h-[78svh] flex-col justify-end pb-20 pt-32 lg:pb-28">
       <div class="max-w-2xl">
-        {eyebrow && <p class="eyebrow !text-olive mb-6">{eyebrow}</p>}
-        <h1 class="text-5xl sm:text-6xl lg:text-[5.25rem]">{heading}</h1>
+        {useH1 ? <h1 class="eyebrow !text-olive mb-6 !font-sans !leading-normal">{h1}</h1> : eyebrow && <p class="eyebrow !text-olive mb-6">{eyebrow}</p>}
+        <Big class="font-serif text-balance leading-[1.12] text-5xl sm:text-6xl lg:text-[5.25rem]">{heading}</Big>
         {body && <p class="mt-7 max-w-xl text-lg leading-relaxed text-paper/85">{body}</p>}
         <div class="mt-10 flex flex-wrap gap-4">
           {cta && <Button href={cta.href} variant="light">{cta.label}</Button>}
@@ -31,8 +34,8 @@ const { eyebrow, heading, body, cta, secondaryCta, image, layout = "split" } = A
   <section class="bg-paper">
     <div class="container-page grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16 lg:py-24 xl:gap-24">
       <div>
-        {eyebrow && <p class="eyebrow mb-6 max-w-md">{eyebrow}</p>}
-        <h1 class="text-5xl text-moss-900 sm:text-6xl xl:text-[4.75rem]">{heading}</h1>
+        {useH1 ? <h1 class="eyebrow mb-6 max-w-md !font-sans !leading-normal">{h1}</h1> : eyebrow && <p class="eyebrow mb-6 max-w-md">{eyebrow}</p>}
+        <Big class="font-serif text-balance leading-[1.12] text-5xl text-moss-900 sm:text-6xl xl:text-[4.75rem]">{heading}</Big>
         <span aria-hidden="true" class="mt-8 block h-px w-24 bg-olive"></span>
         {body && <p class="mt-8 max-w-lg text-lg leading-relaxed text-muted text-pretty">{body}</p>}
         <div class="mt-10 flex flex-wrap gap-4">
