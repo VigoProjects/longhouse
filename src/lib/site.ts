@@ -11,6 +11,8 @@ export type Site = {
   phone: string;
   address: { street: string; locality: string; region: string; postcode: string; country: string };
   areaServed: string[];
+  knowsAbout?: string[];
+  sameAs?: string[];
   nav: Link[];
   cta: Link;
   footerNote: string;

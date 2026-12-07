@@ -23,6 +23,9 @@ const common = {
 export const hero = z.object({
   type: z.literal("hero"),
   ...common,
+  /** Optional search-friendly main heading (the page's H1), shown in the small eyebrow style.
+   *  When set on the first block, it replaces `eyebrow` and the big `heading` becomes display text. */
+  h1: z.string().optional(),
   eyebrow: z.string().optional(),
   heading: z.string(),
   body: z.string().optional(),
@@ -36,6 +39,9 @@ export const hero = z.object({
 export const pageHeader = z.object({
   type: z.literal("pageHeader"),
   ...common,
+  /** Optional search-friendly main heading (the page's H1), shown in the small eyebrow style.
+   *  When set on the first block, it replaces `eyebrow` and the big `heading` becomes display text. */
+  h1: z.string().optional(),
   eyebrow: z.string().optional(),
   heading: z.string(),
   body: z.string().optional(),
@@ -92,9 +98,22 @@ export const prose = z.object({
 export const contact = z.object({
   type: z.literal("contact"),
   ...common,
+  /** Optional search-friendly main heading (the page's H1), shown in the small eyebrow style.
+   *  When set on the first block, it replaces `eyebrow` and the big `heading` becomes display text. */
+  h1: z.string().optional(),
   eyebrow: z.string().optional(),
   heading: z.string(),
   body: z.string().optional(),
+});
+
+/** Questions and answers (accordion). Also outputs FAQPage structured data for Google and AI answers. */
+export const faq = z.object({
+  type: z.literal("faq"),
+  ...common,
+  eyebrow: z.string().optional(),
+  heading: z.string(),
+  body: z.string().optional(),
+  items: z.array(z.object({ question: z.string(), answer: z.string() })).min(1),
 });
 
 export const cta = z.object({
@@ -105,5 +124,5 @@ export const cta = z.object({
   cta: link,
 });
 
-export const block = z.discriminatedUnion("type", [hero, pageHeader, services, quote, projects, logos, prose, contact, cta]);
+export const block = z.discriminatedUnion("type", [hero, pageHeader, services, quote, projects, logos, prose, contact, faq, cta]);
 export type Block = z.infer<typeof block>;

@@ -1,8 +1,9 @@
 ---
 /** Contact details + enquiry form. Posts to /api/contact (Resend). */
 import { site, telHref } from "../../lib/site";
-const { id, background = "paper", eyebrow, heading, body, isPageTitle } = Astro.props;
-const H = isPageTitle ? "h1" : "h2";
+const { id, background = "paper", eyebrow, h1, heading, body, isPageTitle } = Astro.props;
+const useH1 = isPageTitle && !!h1;
+const H = useH1 ? "p" : isPageTitle ? "h1" : "h2";
 const recaptchaKey = import.meta.env.PUBLIC_RECAPTCHA_SITE_KEY;
 const field = "mt-2 w-full rounded-sm border border-stone-400/70 bg-paper px-4 py-3 text-base placeholder:text-stone-400 focus:border-moss-800 focus:outline-none focus:ring-1 focus:ring-moss-800";
 const label = "text-sm font-semibold";
@@ -11,8 +12,8 @@ const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURICompo
 <section id={id} class:list={[`tone-${background}`, "section scroll-mt-24"]}>
   <div class="container-page grid gap-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
     <div>
-      {eyebrow && <p class="eyebrow mb-5">{eyebrow}</p>}
-      <H class:list={[isPageTitle ? "text-5xl lg:text-7xl" : "text-4xl lg:text-5xl"]}>{heading}</H>
+      {useH1 ? <h1 class="eyebrow mb-5 !font-sans !leading-normal">{h1}</h1> : eyebrow && <p class="eyebrow mb-5">{eyebrow}</p>}
+      <H class:list={["font-serif text-balance leading-[1.12]", isPageTitle ? "text-5xl lg:text-7xl" : "text-4xl lg:text-5xl"]}>{heading}</H>
       {body && <p class="mt-6 max-w-md text-lg text-muted">{body}</p>}
       <dl class="mt-10 space-y-6 border-t border-stone-400/50 pt-8 text-[0.97rem]">
         <div><dt class="eyebrow mb-1">Telephone</dt><dd><a class="font-serif text-2xl hover:text-olive-dark" href={telHref}>{site.phone}</a></dd></div>

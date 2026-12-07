@@ -1,15 +1,15 @@
 title: Home
-metaTitle: Longhouse Builders | Conservation & Period Property Builders, Peak District
+metaTitle: Conservation Builders in the Peak District | Longhouse Builders
 description: Longhouse Builders repair, restore and sympathetically extend period and listed homes across the Peak District, using traditional materials and craft skills.
 blocks:
   - type: hero
     layout: split
-    eyebrow: Sustainable and innovative builders, specialising in period property
+    h1: Conservation and period property builders in the Peak District
     heading: Careful work on old buildings.
-    body: We repair, restore and sympathetically extend period and listed homes, using traditional materials and the skills they were built with.
+    body: Sustainable, innovative builders based in Hayfield. We repair, restore and sympathetically extend period and listed homes, using traditional materials and the skills they were built with.
     cta: { label: Start your project, href: /contact }
     secondaryCta: { label: See recent projects, href: /projects }
-    image: { src: /assets/hero.webp, alt: "Stone-built period home in the Peak District" }
+    image: { src: /assets/hero.webp, alt: "Watercolour illustration of a stone cottage below the Peak District hills" }
 
   - type: services
     id: services
@@ -86,6 +86,40 @@ blocks:
 
       We care deeply about the work we do, and enjoy nothing more than seeing a project being loved and lived in for years to come.
     image: { src: /assets/family.webp, alt: "The Longhouse Builders father and son team" }
+
+  - type: prose
+    id: where-we-work
+    background: stone
+    eyebrow: Where we work
+    heading: Across the High Peak and the Peak District
+    body: |
+      From our yard in Hayfield we work on period and listed homes throughout the High Peak, the wider Peak District and the towns just beyond it.
+
+      - **Around Hayfield and Kinder:** Hayfield, Little Hayfield, Birch Vale, New Mills, Chinley, Chisworth, Charlesworth, Rowarth, Edale
+      - **Glossop and Longdendale:** Glossop, Old Glossop, Simmondley, Gamesley, Hadfield, Padfield, Tintwistle
+      - **Chapel-en-le-Frith and the Goyt Valley:** Chapel-en-le-Frith, Buxworth, Whaley Bridge, Furness Vale, Dove Holes, Peak Forest
+      - **Buxton:** Buxton, Burbage, Peak Dale
+      - **Hope Valley:** Castleton, Hope, Bradwell, Bamford, Hathersage
+      - **Derbyshire Dales:** Tideswell, Eyam, Bakewell, Baslow, Ashford-in-the-Water, Hartington
+      - **Cheshire and Greater Manchester edge:** Disley, Marple, Mellor, Bollington, Macclesfield
+
+  - type: faq
+    id: faq
+    eyebrow: Questions
+    heading: Frequently asked questions
+    items:
+      - question: Do you offer a free consultation?
+        answer: Yes. We offer a free initial consultation and site visit to talk through your project.
+      - question: What areas do you cover?
+        answer: We're based in Hayfield and work across the High Peak and the wider Peak District, including Glossop, New Mills, Chapel-en-le-Frith, Whaley Bridge, Buxton, the Hope Valley and Bakewell, as well as nearby towns such as Disley, Marple and Macclesfield. [See everywhere we work](#where-we-work).
+      - question: Do you work on listed buildings?
+        answer: Yes. We specialise in period and listed homes, including Grade II listed renovations.
+      - question: Can you help with planning permission and listed building consent?
+        answer: We can prepare planning, architectural, structural and technical drawings and handle building control applications. We're partnered with a number of excellent, experienced local architects, agents and engineers to assist with the planning and design phase.
+      - question: How do you price a project?
+        answer: We give early concepts and price estimates after the first site visit. Then, depending on the scale and nature of the project, we price either in stages, on a fixed basis, or on a time and materials basis.
+      - question: Can we stay in the house while you work?
+        answer: Yes. We manage dust, access and site facilities to minimise disruption.
 
   - type: contact
     id: contact

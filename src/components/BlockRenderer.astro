@@ -9,11 +9,12 @@ import Projects from "./blocks/Projects.astro";
 import Logos from "./blocks/Logos.astro";
 import Prose from "./blocks/Prose.astro";
 import Contact from "./blocks/Contact.astro";
+import Faq from "./blocks/Faq.astro";
 import Cta from "./blocks/Cta.astro";
 
 const components = {
   hero: Hero, pageHeader: PageHeader, services: Services, quote: Quote, projects: Projects,
-  logos: Logos, prose: Prose, contact: Contact, cta: Cta,
+  logos: Logos, prose: Prose, contact: Contact, faq: Faq, cta: Cta,
 } as const;
 
 interface Props { blocks: Block[] }

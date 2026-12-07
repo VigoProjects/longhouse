@@ -4,7 +4,7 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import CookieBanner from "../components/CookieBanner.astro";
 import { site } from "../lib/site";
-import { business, breadcrumbs as crumbs } from "../lib/schema";
+import { business, website, breadcrumbs as crumbs } from "../lib/schema";
 
 interface Props {
   title: string;
@@ -20,7 +20,7 @@ const { title, description, metaTitle, ogImage = "/assets/og-default.jpg", bread
 const fullTitle = metaTitle ?? `${title} | ${site.name}`;
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const canonical = new URL(path, Astro.site).href;
-const jsonLd = [business(), ...(breadcrumbs?.length ? [crumbs(breadcrumbs)] : []), ...schema];
+const jsonLd = [business(), ...(path === "/" ? [website()] : []), ...(breadcrumbs?.length ? [crumbs(breadcrumbs)] : []), ...schema];
 const gtm = site.analytics?.gtm;
 ---
 <!doctype html>
@@ -40,8 +40,10 @@ const gtm = site.analytics?.gtm;
     <meta property="og:locale" content="en_GB" />
     <meta property="og:image" content={new URL(ogImage, Astro.site).href} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#1f3127" />
+    <meta name="theme-color" content="#0a2c27" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="Summary for AI assistants" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     {jsonLd.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
     {gtm && (
