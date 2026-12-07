@@ -27,7 +27,10 @@ const year = new Date().getFullYear();
   <div class="border-t border-paper/10">
     <div class="container-page flex flex-col gap-2 py-6 text-xs text-paper/50 sm:flex-row sm:justify-between">
       <p>© {year} {site.legalName}. All rights reserved.</p>
-      <p><a href="/privacy" class="hover:text-paper">Privacy</a></p>
+      <p class="flex gap-5">
+        <a href="/privacy" class="hover:text-paper">Privacy</a>
+        {site.analytics?.gtm && <button type="button" data-cookie-settings class="hover:text-paper">Cookie settings</button>}
+      </p>
     </div>
   </div>
 </footer>

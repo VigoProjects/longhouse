@@ -23,4 +23,4 @@ footerNote: A family business repairing, restoring and extending period and list
 analytics:
   # Google Tag Manager container ID (e.g. GTM-XXXXXXX). Leave empty for none.
   # When set, a cookie banner appears and GTM only loads after "Accept all".
-  gtm: ""
+  gtm: "GTM-M6KMWD2J"

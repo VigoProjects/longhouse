@@ -1,5 +1,9 @@
 ---
-/** Consent banner, only rendered when a GTM ID is set in site.yaml. GTM loads after "Accept all" (see Base.astro). */
+/**
+ * Consent banner, only rendered when a GTM ID is set in site.yaml. GTM loads after "Accept all"
+ * (see Base.astro). The footer's "Cookie settings" link reopens it; choosing "Necessary only"
+ * after accepting deletes the Google Analytics cookies.
+ */
 ---
 <div id="cookie-banner" hidden class="fixed inset-x-0 bottom-0 z-50 bg-moss-950 text-paper" role="region" aria-label="Cookie consent">
   <div class="container-page flex flex-col gap-4 py-4 text-sm lg:flex-row lg:items-center lg:justify-between">
@@ -13,9 +17,27 @@
 <script>
   const el = document.getElementById("cookie-banner")!;
   try { el.hidden = !!localStorage.getItem("cookie-accepted"); } catch { el.hidden = false; }
-  el.querySelectorAll<HTMLButtonElement>("button").forEach((b) => b.addEventListener("click", () => {
-    try { localStorage.setItem("cookie-accepted", b.dataset.choice!); } catch {}
+  let previous: string | null = null;
+  try { previous = localStorage.getItem("cookie-accepted"); } catch {}
+
+  // Remove Google Analytics cookies (_ga, _ga_XXXX, _gid…) on this domain and its parent.
+  const clearAnalyticsCookies = () => {
+    const host = location.hostname.replace(/^www\./, "");
+    document.cookie.split(";").map((c) => c.split("=")[0].trim()).filter((n) => /^_g(a|id|at)/.test(n)).forEach((n) => {
+      for (const d of ["", `; domain=${host}`, `; domain=.${host}`])
+        document.cookie = `${n}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${d}`;
+    });
+  };
+
+  el.querySelectorAll<HTMLButtonElement>("button[data-choice]").forEach((b) => b.addEventListener("click", () => {
+    const choice = b.dataset.choice!;
+    try { localStorage.setItem("cookie-accepted", choice); } catch {}
     el.hidden = true;
-    if (b.dataset.choice === "1") location.reload();
+    if (choice === "1" && previous !== "1") location.reload();
+    if (choice === "0" && previous === "1") { clearAnalyticsCookies(); location.reload(); }
+    previous = choice;
   }));
+
+  document.querySelectorAll("[data-cookie-settings]").forEach((b) =>
+    b.addEventListener("click", () => { el.hidden = false; el.querySelector("button")?.focus(); }));
 </script>
