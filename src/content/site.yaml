@@ -12,7 +12,50 @@ address:
   postcode: SK22 2HS
   country: GB
 # Service area, used in structured data. Add the towns/counties Longhouse actually covers.
-areaServed: [Peak District, High Peak, Derbyshire]
+areaServed:
+  - Peak District
+  - High Peak
+  - Hayfield
+  - Little Hayfield
+  - Birch Vale
+  - New Mills
+  - Chinley
+  - Chisworth
+  - Charlesworth
+  - Rowarth
+  - Edale
+  - Glossop
+  - Old Glossop
+  - Simmondley
+  - Gamesley
+  - Hadfield
+  - Padfield
+  - Tintwistle
+  - Chapel-en-le-Frith
+  - Buxworth
+  - Whaley Bridge
+  - Furness Vale
+  - Dove Holes
+  - Peak Forest
+  - Buxton
+  - Burbage
+  - Peak Dale
+  - Castleton
+  - Hope
+  - Bradwell
+  - Bamford
+  - Hathersage
+  - Tideswell
+  - Eyam
+  - Bakewell
+  - Baslow
+  - Ashford-in-the-Water
+  - Hartington
+  - Disley
+  - Marple
+  - Mellor
+  - Bollington
+  - Macclesfield
 # Specialisms, used in structured data (helps search engines and AI answers match the business to queries).
 knowsAbout:
   - Listed building renovation
