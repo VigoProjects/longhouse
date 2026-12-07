@@ -13,7 +13,7 @@ const H = isPageTitle ? "h1" : "h2";
     <ol class="border-t border-stone-400/50">
       {items.map((s: { title: string; items: string[] }, i: number) => (
         <li class="border-b border-stone-400/50">
-          <details class="group py-6 lg:py-8" open={i === 0}>
+          <details class="group py-6 lg:py-8">
             <summary class="flex cursor-pointer list-none items-baseline gap-6">
               <span class="font-serif text-lg text-olive-dark tabular-nums">{String(i + 1).padStart(2, "0")}</span>
               <h3 class="flex-1 text-2xl lg:text-3xl">{s.title}</h3>
