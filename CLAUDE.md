@@ -69,7 +69,9 @@ so a page never shows a broken image. If you see placeholders, the photo hasn't 
 ## Contact form
 `src/pages/api/contact.ts` emails enquiries via Resend. Vercel env vars: `RESEND_API_KEY`,
 `CONTACT_TO`, `CONTACT_FROM` (a verified sender on longhousebuilders.co.uk). Spam protection: honeypot,
-plus invisible reCAPTCHA v3 when `PUBLIC_RECAPTCHA_SITE_KEY` + `RECAPTCHA_SECRET_KEY` are set.
+plus invisible reCAPTCHA v3 when `PUBLIC_RECAPTCHA_SITE_KEY` + `RECAPTCHA_SECRET_KEY` (or `RECAPTCHA_PROJECT_ID` +
+`RECAPTCHA_API_KEY`) are set — see `src/lib/recaptcha.ts`. The badge is hidden; the form shows Google's required notice instead.
+`PUBLIC_*` values are baked in at build time, so redeploy after changing them.
 
 ## Housekeeping
 - `.github/workflows/import-legacy.yml` mirrors the old Squarespace site into `legacy/` and copies the

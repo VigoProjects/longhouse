@@ -54,3 +54,6 @@
     repeating-linear-gradient(0deg, transparent 0 38px, rgb(0 0 0 / .05) 38px 40px),
     repeating-linear-gradient(90deg, transparent 0 86px, rgb(0 0 0 / .04) 86px 88px);
 }
+
+/* reCAPTCHA v3: the floating badge is hidden because the contact form shows Google's required notice instead. */
+.grecaptcha-badge { visibility: hidden; }

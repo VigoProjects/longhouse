@@ -37,7 +37,9 @@ const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURICompo
       <label class="hidden" aria-hidden="true">Leave blank<input name="honeypot" tabindex="-1" autocomplete="off" /></label>
       <input type="hidden" name="recaptcha_token" />
       <div class="sm:col-span-2 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <p class="text-xs text-muted">We'll only use your details to reply to you. <a href="/privacy" class="underline underline-offset-2">Privacy</a></p>
+        <p class="text-xs text-muted">We'll only use your details to reply to you. <a href="/privacy" class="underline underline-offset-2">Privacy</a>
+          {recaptchaKey && <span class="mt-1 block">Protected by reCAPTCHA: Google's <a href="https://policies.google.com/privacy" class="underline underline-offset-2" rel="noopener">Privacy Policy</a> and <a href="https://policies.google.com/terms" class="underline underline-offset-2" rel="noopener">Terms</a> apply.</span>}
+        </p>
         <button type="submit" class="rounded-sm bg-moss-900 px-6 py-3 text-sm font-semibold text-paper transition-colors hover:bg-moss-800 disabled:opacity-60">Send enquiry →</button>
       </div>
       <p data-status role="status" aria-live="polite" class="sm:col-span-2 text-sm empty:hidden"></p>

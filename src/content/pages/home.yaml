@@ -116,10 +116,26 @@ blocks:
         answer: Yes. We specialise in period and listed homes, including Grade II listed renovations.
       - question: Can you help with planning permission and listed building consent?
         answer: We can prepare planning, architectural, structural and technical drawings and handle building control applications. We're partnered with a number of excellent, experienced local architects, agents and engineers to assist with the planning and design phase.
+      - question: What materials do you use?
+        answer: |
+          We combine environmental and sustainable materials with traditional craftsmanship, including:
+
+          - Lime plaster, traditionally mixed with lime and horsehair, and traditional lath and plaster
+          - Lime mortar, using ash to soften the white of the lime
+          - York gritstone and sandstone, and traditionally made clay brick
+          - Reclaimed and new seasoned oak for trusses, beams and purlins
+          - Grey stone slate hung on oak pegs in the traditional way, as well as Welsh blue slate and clay tiles
+          - Thatch, with a local thatcher for thatched roofs
       - question: How do you price a project?
         answer: We give early concepts and price estimates after the first site visit. Then, depending on the scale and nature of the project, we price either in stages, on a fixed basis, or on a time and materials basis.
+      - question: Do you offer a warranty?
+        answer: Yes. We give a 2-year warranty on all labour.
       - question: Can we stay in the house while you work?
         answer: Yes. We manage dust, access and site facilities to minimise disruption.
+      - question: Do you take on smaller jobs, like repairs or repointing?
+        answer: Yes, of course, and we're here to support our existing clients too.
+      - question: How far ahead are you booking?
+        answer: Please [get in touch](/contact) with your requirements. Major projects normally have a 3 to 6 month lead time.
 
   - type: contact
     id: contact
