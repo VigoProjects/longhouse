@@ -4,7 +4,9 @@ import { marked } from "marked";
 const { id, background = "paper", eyebrow, heading, body, items, isPageTitle } = Astro.props;
 const H = isPageTitle ? "h1" : "h2";
 const answers = await Promise.all(items.map((i: { answer: string }) => marked.parse(i.answer)));
-const strip = (html: string) => html.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+const entities: Record<string, string> = { "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#39;": "'" };
+const strip = (html: string) =>
+  html.replace(/<\/li>\s*<li>/g, "; ").replace(/<\/li>/g, ".").replace(/<[^>]+>/g, " ").replace(/&(amp|lt|gt|quot|#39);/g, (m) => entities[m]).replace(/\s+/g, " ").replace(/ ([,.;:])/g, "$1").trim();
 const schema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",

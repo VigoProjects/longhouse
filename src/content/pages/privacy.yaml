@@ -23,6 +23,9 @@ blocks:
 
       With your permission, we also use Google Analytics (loaded through Google Tag Manager) to understand how people find and use the site. It sets cookies such as `_ga` and is provided by Google. It only runs if you choose "Accept all" in the cookie banner; if you choose "Necessary only", no analytics cookies are set. You can change your choice at any time using "Cookie settings" at the bottom of every page.
 
+      ## Spam protection
+      The contact form uses Google reCAPTCHA to tell real enquiries from automated spam. It loads only once you start filling in the form, and sends Google information such as your device and browser details. Google's [Privacy Policy](https://policies.google.com/privacy) and [Terms](https://policies.google.com/terms) apply.
+
       ## How long we keep it
       We keep enquiries for as long as we need them to deal with your project, then delete them.
 
