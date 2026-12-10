@@ -47,7 +47,12 @@ a search-friendly main heading shown in the small eyebrow style, while `heading`
 ### Projects
 Each project shows as a card. It gets its own page at `/projects/<slug>` only when `page: true`
 is set **and** the file has a write-up below the front matter. Add `image:` (and optionally
-`gallery:`) with real `alt` text. Photos go in `public/assets/projects/`.
+`gallery:`) with real `alt` text. Photos go in `public/assets/projects/` (a folder per case study).
+
+Case-study pages (see `dove-holes-cupola-extension.md` as the model) can also use:
+`metaTitle` (search title with the location), `location`, `facts` (label/value pairs beside the title),
+`stages` (numbered build stages: `title`, Markdown `body`, `images` with `alt` + `caption`),
+`gallery` + `galleryHeading`. The page outputs Article structured data automatically.
 
 ### Missing images
 `src/components/Img.astro` shows a stone-textured placeholder when an image file doesn't exist yet,
