@@ -61,6 +61,16 @@ stages:
       - { src: /assets/projects/dove-holes/oak-flooring-under-lantern.webp, alt: "Oak boards laid beneath the glazed cupola, running towards the far end of the house", caption: "Oak running out from under the cupola." }
       - { src: /assets/projects/dove-holes/oak-flooring-boards.webp, alt: "Oak boards being laid in the living room, with packs of planks and dust sheets", caption: "Boards going down in the living room." }
       - { src: /assets/projects/dove-holes/oak-flooring-over-ufh.webp, alt: "Oak flooring meeting the underfloor heating panels as the floor progresses", caption: "The oak advancing over the heated floor." }
+stats:
+  - { value: "44 days", label: Project duration }
+  - { value: "£39,000", label: Project cost }
+  - { value: "32 m³", label: Space added }
+  - { value: "10/10", label: Wow factor }
+testimonial:
+  placeholder: true
+  quote: "Placeholder: the client's own words about the project will go here once we have them."
+  name: Bob Bifford
+  context: Dove Holes
 galleryHeading: The finished floor
 gallery:
   - { src: /assets/projects/dove-holes/oak-flooring-living-room.webp, alt: "Long view of the oak floor through the living room towards the hallway" }

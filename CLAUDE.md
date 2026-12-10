@@ -52,6 +52,8 @@ is set **and** the file has a write-up below the front matter. Add `image:` (and
 Case-study pages (see `dove-holes-cupola-extension.md` as the model) can also use:
 `metaTitle` (search title with the location), `location`, `facts` (label/value pairs beside the title),
 `stages` (numbered build stages: `title`, Markdown `body`, `images` with `alt` + `caption`),
+`stats` (headline numbers: `value` + `label`), `testimonial` (`quote`, `name`, `context`; add `placeholder: true`
+while waiting for the real quote — it then shows on preview links only, never in production),
 `gallery` + `galleryHeading`. The page outputs Article structured data automatically.
 
 ### Missing images
