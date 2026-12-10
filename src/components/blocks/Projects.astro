@@ -28,7 +28,7 @@ const H = isPageTitle ? "h1" : "h2";
           <li class:list={[i === 0 && projects.length > 3 && "lg:col-span-2 lg:row-span-1"]}>
             <Tag href={p.data.page ? `/projects/${p.id}` : undefined} class="group block">
               <div class="overflow-hidden rounded-sm">
-                <Img src={p.data.image?.src} alt={p.data.image?.alt ?? p.data.title}
+                <Img src={p.data.image?.src} alt={p.data.image?.alt ?? p.data.title} position={p.data.image?.position}
                   class:list={["w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]", i === 0 && projects.length > 3 ? "aspect-[16/9] lg:aspect-[2/1]" : "aspect-[4/3]"]} />
               </div>
               <div class="mt-4 flex items-baseline justify-between gap-4">
