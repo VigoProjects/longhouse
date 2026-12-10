@@ -2,9 +2,9 @@
 title: Cupola-roofed ground floor extension
 metaTitle: Cupola Ground Floor Extension, Dove Holes | Longhouse Builders
 location: Dove Holes
-summary: A light-filled ground floor extension under a glazed cupola, with five-zone wet underfloor heating and wide-plank oak flooring running through the whole ground floor.
-description: Ground floor extension in Dove Holes with a glazed cupola roof, five-zone wet underfloor heating and wide-plank oak flooring throughout, by Longhouse Builders.
-tags: [Extension, Underfloor heating, Oak flooring]
+summary: A light-filled ground floor extension under a glazed cupola, with five-zone wet underfloor heating and wide-plank engineered oak flooring running through the whole ground floor.
+description: Ground floor extension in Dove Holes with a glazed cupola roof, five-zone wet underfloor heating and engineered oak flooring throughout, by Longhouse Builders.
+tags: [Extension, Underfloor heating, Engineered oak flooring]
 order: 0
 page: true
 image: { src: /assets/projects/dove-holes/lantern-oak-flooring.webp, alt: "Glazed cupola above the new link room, with oak flooring being laid towards the garden doors", position: "50% 12%" }
@@ -13,7 +13,7 @@ facts:
   - { label: Project, value: Ground floor extension and full fit-out }
   - { label: Roof, value: Glazed cupola (roof lantern) }
   - { label: Heating, value: "Wet underfloor heating, five zones" }
-  - { label: Flooring, value: Wide-plank oak throughout }
+  - { label: Flooring, value: Wide-plank engineered oak }
   - { label: Walls, value: Insulating thermal plaster }
 stages:
   - title: Opening up the ground floor
@@ -54,9 +54,9 @@ stages:
     images:
       - { src: /assets/projects/dove-holes/kitchen-underlay.webp, alt: "Kitchen with new units and island, and taped underlay laid over the heating panels", caption: "Taped underlay over the heating in the kitchen." }
       - { src: /assets/projects/dove-holes/ufh-boards-link-room.webp, alt: "Underfloor heating panels in the link room, with the first oak boards laid alongside", caption: "Oak going down beside the heating panels in the link room." }
-  - title: Wide-plank oak flooring
+  - title: Engineered oak flooring
     body: |
-      Wide oak boards were laid in one continuous run from the extension through to the front of the house. Because they sit directly over the heating, the warmth comes straight up through the floor, and with no thresholds the ground floor reads as a single space.
+      Wide engineered oak boards were laid in one continuous run from the extension through to the front of the house. Engineered oak is the right choice over underfloor heating: its layered construction keeps the boards far more stable than solid oak as the floor warms and cools, so they stay flat and tight. Sitting directly over the heating, they let the warmth come straight up through the floor, and with no thresholds the ground floor reads as a single space.
     images:
       - { src: /assets/projects/dove-holes/oak-flooring-under-lantern.webp, alt: "Oak boards laid beneath the glazed cupola, running towards the far end of the house", caption: "Oak running out from under the cupola." }
       - { src: /assets/projects/dove-holes/oak-flooring-boards.webp, alt: "Oak boards being laid in the living room, with packs of planks and dust sheets", caption: "Boards going down in the living room." }
@@ -71,4 +71,4 @@ gallery:
 
 This project in Dove Holes transformed the ground floor of a home. A new extension, topped with a glazed cupola, links the living room and kitchen into one generous, light-filled space.
 
-We carried out the construction and fit-out: opening up the existing rooms, building the extension's structure, insulating the stone walls with a breathable thermal plaster, fitting a five-zone wet underfloor heating system, building a new staircase and laying wide-plank oak through the whole ground floor.
+We carried out the construction and fit-out: opening up the existing rooms, building the extension's structure, insulating the stone walls with a breathable thermal plaster, fitting a five-zone wet underfloor heating system, building a new staircase and laying wide-plank engineered oak through the whole ground floor.
