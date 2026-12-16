@@ -17,6 +17,7 @@ export type Site = {
   cta: Link;
   footerNote: string;
   analytics?: { gtm?: string };
+  snow?: { until?: string } | false;
 };
 
 export const site = parse(raw) as Site;

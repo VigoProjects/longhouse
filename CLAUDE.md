@@ -18,7 +18,7 @@ layout changes can be made by describing them in plain English. Read this file b
 |---|---|
 | Text, order or sections of a page | `src/content/pages/<page>.yaml` (`home.yaml` is `/`) |
 | A project (portfolio) | `src/content/projects/<slug>.md` |
-| Phone, email, address, navigation, footer text, analytics | `src/content/site.yaml` |
+| Phone, email, address, navigation, footer text, analytics, seasonal snow | `src/content/site.yaml` |
 | Colours, fonts | `src/styles/global.css` |
 | How a block looks | `src/components/blocks/<Name>.astro` |
 | Block fields / validation | `src/content/blocks.ts` |

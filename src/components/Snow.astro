@@ -1,0 +1,92 @@
+---
+/**
+ * Seasonal snowfall. Switched on by `snow:` in src/content/site.yaml.
+ * Purely decorative: sits behind clicks (pointer-events: none), is hidden from screen readers,
+ * never runs for visitors who ask for reduced motion, pauses when the tab is hidden,
+ * and stops by itself after the `until` date.
+ * Flakes are white over dark green sections and photos, and a soft frosty grey over the cream
+ * sections (where white would be invisible).
+ */
+const { until } = Astro.props as { until?: string };
+---
+<canvas id="snow" aria-hidden="true" data-until={until} class="pointer-events-none fixed inset-0 z-30 h-full w-full"></canvas>
+<script>
+  const canvas = document.getElementById("snow") as HTMLCanvasElement | null;
+  const until = canvas?.dataset.until;
+  const expired = until ? Date.now() > new Date(`${until}T23:59:59`).getTime() : false;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (canvas && !expired && !reduced) {
+    const ctx = canvas.getContext("2d")!;
+    const css = getComputedStyle(document.documentElement);
+    const paper = css.getPropertyValue("--color-paper").trim() || "#ffffff";
+    const moss = css.getPropertyValue("--color-moss-900").trim() || "#000000";
+    const rgb = (hex: string) => {
+      const m = hex.match(/^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i);
+      return m ? [1, 2, 3].map((i) => parseInt(m[i], 16)).join(",") : "0,0,0";
+    };
+    const SIZES = [1.4, 2, 2.7, 3.5];
+    const sprite = (r: number, light: boolean) => {
+      const half = r + 2, s = document.createElement("canvas");
+      s.width = s.height = Math.ceil(half * 4);
+      const c = s.getContext("2d")!;
+      c.scale(2, 2);
+      const g = c.createRadialGradient(half, half, 0, half, half, half);
+      const col = rgb(light ? paper : moss);
+      const [a0, a1] = light ? [1, 0.95] : [0.2, 0.15];
+      g.addColorStop(0, `rgba(${col},${a0})`);
+      g.addColorStop((r / half) * 0.7, `rgba(${col},${a1})`);
+      g.addColorStop(1, `rgba(${col},0)`);
+      c.fillStyle = g;
+      c.fillRect(0, 0, half * 2, half * 2);
+      return s;
+    };
+    const white = SIZES.map((r) => sprite(r, true));  // over dark backgrounds
+    const frost = SIZES.map((r) => sprite(r, false)); // over cream backgrounds
+
+    // Dark areas (green sections, footer, photos) where white flakes show.
+    let dark: DOMRect[] = [];
+    let els: HTMLElement[] = [];
+    const findDark = () => { els = Array.from(document.querySelectorAll<HTMLElement>(".tone-moss, footer, main img")); };
+    const measure = () => {
+      dark = els.map((e) => e.getBoundingClientRect()).filter((r) => r.bottom > 0 && r.top < innerHeight && r.width > 0);
+    };
+    const isDark = (x: number, y: number) => dark.some((r) => x >= r.left && x <= r.right && y >= r.top && y <= r.bottom);
+
+    type Flake = { x: number; y: number; i: number; vy: number; sway: number; phase: number };
+    let w = 0, h = 0, flakes: Flake[] = [], raf = 0, last = 0;
+    const make = (top: boolean): Flake => {
+      const i = Math.floor(Math.random() * SIZES.length);
+      return { x: Math.random() * w, y: top ? -10 : Math.random() * h, i, vy: 22 + SIZES[i] * 13, sway: 10 + Math.random() * 25, phase: Math.random() * Math.PI * 2 };
+    };
+    const resize = () => {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      w = innerWidth; h = innerHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const count = Math.round(Math.min(140, Math.max(40, w / 11)));
+      while (flakes.length < count) flakes.push(make(false));
+      flakes.length = count;
+      findDark(); measure();
+    };
+    const frame = (t: number) => {
+      const dt = Math.min((t - last) / 1000, 0.05); last = t;
+      ctx.clearRect(0, 0, w, h);
+      for (const f of flakes) {
+        f.y += f.vy * dt;
+        f.phase += dt * 0.8;
+        const x = f.x + Math.sin(f.phase) * f.sway;
+        if (f.y > h + 10) Object.assign(f, make(true));
+        const s = (isDark(x, f.y) ? white : frost)[f.i];
+        const half = s.width / 4;
+        ctx.drawImage(s, x - half, f.y - half, half * 2, half * 2);
+      }
+      raf = requestAnimationFrame(frame);
+    };
+    const start = () => { last = performance.now(); measure(); raf = requestAnimationFrame(frame); };
+    resize(); start();
+    addEventListener("resize", resize);
+    addEventListener("scroll", measure, { passive: true });
+    document.addEventListener("visibilitychange", () => { cancelAnimationFrame(raf); if (!document.hidden) start(); });
+  } else canvas?.remove();
+</script>
