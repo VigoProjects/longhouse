@@ -83,3 +83,8 @@ analytics:
   # Google Tag Manager container ID (e.g. GTM-XXXXXXX). Leave empty for none.
   # When set, a cookie banner appears and GTM only loads after "Accept all".
   gtm: "GTM-M6KMWD2J"
+
+# Seasonal snowfall over the whole site. It stops by itself after `until`;
+# delete this block (or set `snow: false`) to turn it off sooner.
+snow:
+  until: "2027-01-06"
