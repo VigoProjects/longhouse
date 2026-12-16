@@ -73,7 +73,7 @@ blocks:
   - type: logos
     background: stone
     items:
-      - { src: /assets/logos/riba.png, alt: RIBA }
+      - { src: /assets/logos/historic-england.png, alt: Historic England }
       - { src: /assets/logos/english-heritage.png, alt: English Heritage }
       - { src: /assets/logos/national-trust.png, alt: National Trust }
 
